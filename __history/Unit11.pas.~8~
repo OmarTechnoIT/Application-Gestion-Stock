@@ -1,0 +1,52 @@
+unit Unit11;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Data.DB, Vcl.Grids, Vcl.DBGrids,
+  Vcl.StdCtrls, Vcl.Buttons;
+
+type
+  TForm11 = class(TForm)
+    DataSource1: TDataSource;
+    DBGrid1: TDBGrid;
+    BitBtn1: TBitBtn;
+    Edit1: TEdit;
+    Label1: TLabel;
+    BitBtn2: TBitBtn;
+    procedure BitBtn2Click(Sender: TObject);
+  private
+    { Déclarations privées }
+  public
+    { Déclarations publiques }
+  end;
+
+var
+  Form11: TForm11;
+
+implementation
+
+{$R *.dfm}
+
+uses Unit2;
+
+procedure TForm11.BitBtn2Click(Sender: TObject);
+var
+  searchText: string;
+begin
+  searchText := Trim(Edit1.Text);
+
+  if searchText <> '' then
+  begin
+    DataModule2.ADOQuery1.Close;
+    DataModule2.ADOQuery1.SQL.Clear;
+    DataModule2.ADOQuery1.SQL.Add('SELECT * FROM Clients WHERE Nom LIKE :Nom');
+    DataModule2.ADOQuery1.Parameters.ParamByName('Nom').Value := '%' + searchText + '%';
+    DataModule2.ADOQuery1.Open;
+  end
+  else
+    ShowMessage('Veuillez saisir un mot clé pour la recherche.');
+end;
+
+end.

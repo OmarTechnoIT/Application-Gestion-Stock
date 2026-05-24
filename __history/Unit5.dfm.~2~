@@ -1,0 +1,80 @@
+object Form5: TForm5
+  Left = 0
+  Top = 0
+  Caption = 'Form5'
+  ClientHeight = 389
+  ClientWidth = 654
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  OldCreateOrder = False
+  PixelsPerInch = 96
+  TextHeight = 13
+  object Label1: TLabel
+    Left = 80
+    Top = 24
+    Width = 35
+    Height = 13
+    Caption = 'id_serv'
+    FocusControl = DBEdit1
+  end
+  object Label2: TLabel
+    Left = 80
+    Top = 64
+    Width = 53
+    Height = 13
+    Caption = 'name_serv'
+    FocusControl = DBEdit2
+  end
+  object DBEdit1: TDBEdit
+    Left = 80
+    Top = 40
+    Width = 134
+    Height = 21
+    DataField = 'id_serv'
+    DataSource = DataSource1
+    TabOrder = 0
+  end
+  object DBEdit2: TDBEdit
+    Left = 80
+    Top = 80
+    Width = 394
+    Height = 21
+    DataField = 'name_serv'
+    DataSource = DataSource1
+    TabOrder = 1
+  end
+  object DBGrid1: TDBGrid
+    Left = 72
+    Top = 136
+    Width = 417
+    Height = 120
+    DataSource = DataSource1
+    TabOrder = 2
+    TitleFont.Charset = DEFAULT_CHARSET
+    TitleFont.Color = clWindowText
+    TitleFont.Height = -11
+    TitleFont.Name = 'Tahoma'
+    TitleFont.Style = []
+    Columns = <
+      item
+        Alignment = taCenter
+        Expanded = False
+        FieldName = 'id_serv'
+        Visible = True
+      end
+      item
+        Alignment = taCenter
+        Expanded = False
+        FieldName = 'name_serv'
+        Visible = True
+      end>
+  end
+  object DataSource1: TDataSource
+    DataSet = DataModule2.Service
+    Left = 384
+  end
+end

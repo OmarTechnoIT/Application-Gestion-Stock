@@ -1,0 +1,58 @@
+unit Unit2;
+
+interface
+
+uses
+  System.SysUtils, System.Classes, Data.DB, Data.Win.ADODB;
+
+type
+  TDataModule2 = class(TDataModule)
+    ADOConnection1: TADOConnection;
+    Produit: TADOTable;
+    Produitid_p: TWideStringField;
+    Produitname_p: TWideStringField;
+    Produitstock: TIntegerField;
+    Produitid_cat: TWideStringField;
+    Produitdescription: TWideStringField;
+    Categorie: TADOTable;
+    Categorieid_cat: TWideStringField;
+    Categoriename_cat: TWideStringField;
+    Categoriedescription: TWideStringField;
+    Service: TADOTable;
+    Serviceid_serv: TWideStringField;
+    Servicename_serv: TWideStringField;
+    Bon_CMD: TADOTable;
+    Bon_CMDid_CMD: TWideStringField;
+    Bon_CMDn_bon_cmd: TAutoIncField;
+    Bon_CMDdat_cmd: TDateTimeField;
+    Bon_CMDid_serv: TWideStringField;
+    Bon_CMDn_sort: TIntegerField;
+    Sortie: TADOTable;
+    Sortien_sort: TIntegerField;
+    Sortieid_p: TWideStringField;
+    Sortieqte_damander: TIntegerField;
+    Sortieqte_servi: TIntegerField;
+    Sortiedat_sorti: TDateTimeField;
+    Sortieid_servi: TWideStringField;
+    ADOQuery1: TADOQuery;
+    ADOQuery1id_CMD: TWideStringField;
+    ADOQuery1n_bon_cmd: TAutoIncField;
+    ADOQuery1dat_cmd: TDateTimeField;
+    ADOQuery1id_serv: TWideStringField;
+    ADOQuery1n_sort: TIntegerField;
+  private
+    { Déclarations privées }
+  public
+    { Déclarations publiques }
+  end;
+
+var
+  DataModule2: TDataModule2;
+
+implementation
+
+{%CLASSGROUP 'Vcl.Controls.TControl'}
+
+{$R *.dfm}
+
+end.

@@ -1,0 +1,82 @@
+object Form12: TForm12
+  Left = 0
+  Top = 0
+  Caption = 'Form12'
+  ClientHeight = 265
+  ClientWidth = 667
+  Color = clBtnFace
+  Font.Charset = ANSI_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Times New Roman'
+  Font.Style = [fsBold]
+  OldCreateOrder = False
+  PixelsPerInch = 96
+  TextHeight = 19
+  object Label1: TLabel
+    Left = 312
+    Top = 24
+    Width = 46
+    Height = 19
+    Caption = 'Label1'
+  end
+  object DBGrid1: TDBGrid
+    Left = 24
+    Top = 57
+    Width = 625
+    Height = 120
+    DataSource = DataSource1
+    ReadOnly = True
+    TabOrder = 0
+    TitleFont.Charset = ANSI_CHARSET
+    TitleFont.Color = clWindowText
+    TitleFont.Height = -16
+    TitleFont.Name = 'Times New Roman'
+    TitleFont.Style = [fsBold]
+    Columns = <
+      item
+        Alignment = taCenter
+        Expanded = False
+        FieldName = 'id_CMD'
+        Visible = True
+      end
+      item
+        Alignment = taCenter
+        Expanded = False
+        FieldName = 'n_bon_cmd'
+        Visible = True
+      end
+      item
+        Alignment = taCenter
+        Expanded = False
+        FieldName = 'dat_cmd'
+        Width = 150
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'name_serv'
+        Visible = True
+      end>
+  end
+  object DBLookupComboBox1: TDBLookupComboBox
+    Left = 368
+    Top = 19
+    Width = 145
+    Height = 27
+    TabOrder = 1
+  end
+  object BitBtn1: TBitBtn
+    Left = 288
+    Top = 232
+    Width = 75
+    Height = 25
+    Caption = 'BitBtn1'
+    TabOrder = 2
+  end
+  object DataSource1: TDataSource
+    DataSet = DataModule2.CommnadeService
+    Left = 328
+    Top = 112
+  end
+end

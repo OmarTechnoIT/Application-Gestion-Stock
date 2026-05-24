@@ -1,0 +1,57 @@
+object Form11: TForm11
+  Left = 0
+  Top = 0
+  Caption = 'Form11'
+  ClientHeight = 220
+  ClientWidth = 830
+  Color = clBtnFace
+  Font.Charset = ANSI_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Times New Roman'
+  Font.Style = [fsBold]
+  OldCreateOrder = False
+  PixelsPerInch = 96
+  TextHeight = 19
+  object Label1: TLabel
+    Left = 292
+    Top = 10
+    Width = 46
+    Height = 19
+    Caption = 'Label1'
+  end
+  object DBGrid1: TDBGrid
+    Left = 48
+    Top = 48
+    Width = 721
+    Height = 120
+    DataSource = DataSource1
+    TabOrder = 0
+    TitleFont.Charset = ANSI_CHARSET
+    TitleFont.Color = clWindowText
+    TitleFont.Height = -16
+    TitleFont.Name = 'Times New Roman'
+    TitleFont.Style = [fsBold]
+  end
+  object BitBtn1: TBitBtn
+    Left = 368
+    Top = 174
+    Width = 113
+    Height = 37
+    Kind = bkClose
+    NumGlyphs = 2
+    TabOrder = 1
+  end
+  object Edit1: TEdit
+    Left = 344
+    Top = 8
+    Width = 201
+    Height = 27
+    TabOrder = 2
+  end
+  object DataSource1: TDataSource
+    DataSet = DataModule2.Bon_CMD
+    Left = 32
+    Top = 16
+  end
+end

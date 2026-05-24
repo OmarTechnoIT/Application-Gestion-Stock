@@ -1,0 +1,59 @@
+unit Unit15;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Data.DB, Vcl.Grids, Vcl.DBGrids,
+  Vcl.StdCtrls, Vcl.Buttons;
+
+type
+  TForm15 = class(TForm)
+    DataSource1: TDataSource;
+    BitBtn1: TBitBtn;
+    Edit1: TEdit;
+    Label1: TLabel;
+    DBGrid1: TDBGrid;
+    BitBtn2: TBitBtn;
+    procedure BitBtn2Click(Sender: TObject);
+  private
+    { Déclarations privées }
+  public
+    { Déclarations publiques }
+  end;
+
+var
+  Form15: TForm15;
+
+implementation
+
+{$R *.dfm}
+
+uses Unit2;
+
+procedure TForm15.BitBtn2Click(Sender: TObject);
+var
+  nomFiltre: string;
+begin
+  nomFiltre := Trim(Edit1.Text);
+
+  with DataModule2.ADOQHisto do
+  begin
+    Close;
+    SQL.Clear;
+    SQL.Add('SELECT h.id_hist, h.id_p, p.name_p, h.date_mouvement, h.type_mouvement,');
+    SQL.Add('       h.quantite, h.stock_avant, h.stock_apres, h.remarque');
+    SQL.Add('FROM HistoriqueStock h');
+    SQL.Add('LEFT JOIN Produit p ON h.id_p = p.id_p');
+    if nomFiltre <> '' then
+      SQL.Add('WHERE p.NomProduit LIKE :nom');
+    SQL.Add('ORDER BY h.date_mouvement DESC');
+
+    if nomFiltre <> '' then
+      ParamByName('nom').AsString := '%' + nomFiltre + '%';
+
+    Open;
+  end;
+end;
+
+end.

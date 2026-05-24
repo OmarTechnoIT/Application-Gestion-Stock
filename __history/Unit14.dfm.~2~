@@ -1,0 +1,126 @@
+object Form14: TForm14
+  Left = 0
+  Top = 0
+  Caption = 'Form14'
+  ClientHeight = 436
+  ClientWidth = 758
+  Color = clBtnFace
+  Font.Charset = ANSI_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Times New Roman'
+  Font.Style = [fsBold]
+  OldCreateOrder = False
+  PixelsPerInch = 96
+  TextHeight = 19
+  object Label1: TLabel
+    Left = 32
+    Top = 32
+    Width = 59
+    Height = 19
+    Caption = 'id_fourni'
+  end
+  object Label2: TLabel
+    Left = 32
+    Top = 72
+    Width = 75
+    Height = 19
+    Caption = 'nom_fourni'
+  end
+  object Label3: TLabel
+    Left = 288
+    Top = 29
+    Width = 52
+    Height = 19
+    Caption = 'adresse'
+  end
+  object Label4: TLabel
+    Left = 288
+    Top = 69
+    Width = 61
+    Height = 19
+    Caption = 'num_tele'
+  end
+  object Edit1: TEdit
+    Left = 96
+    Top = 29
+    Width = 138
+    Height = 27
+    TabOrder = 0
+  end
+  object Edit2: TEdit
+    Left = 113
+    Top = 69
+    Width = 121
+    Height = 27
+    TabOrder = 1
+  end
+  object Edit3: TEdit
+    Left = 346
+    Top = 29
+    Width = 130
+    Height = 27
+    TabOrder = 2
+  end
+  object Edit4: TEdit
+    Left = 355
+    Top = 66
+    Width = 121
+    Height = 27
+    TabOrder = 3
+  end
+  object DBGrid1: TDBGrid
+    Left = 32
+    Top = 129
+    Width = 718
+    Height = 256
+    DataSource = DataSource1
+    ReadOnly = True
+    TabOrder = 4
+    TitleFont.Charset = ANSI_CHARSET
+    TitleFont.Color = clWindowText
+    TitleFont.Height = -16
+    TitleFont.Name = 'Times New Roman'
+    TitleFont.Style = [fsBold]
+    Columns = <
+      item
+        Alignment = taCenter
+        Expanded = False
+        FieldName = 'id_fourni'
+        Visible = True
+      end
+      item
+        Alignment = taCenter
+        Expanded = False
+        FieldName = 'nom_fourni'
+        Visible = True
+      end
+      item
+        Alignment = taCenter
+        Expanded = False
+        FieldName = 'adresse'
+        Width = 250
+        Visible = True
+      end
+      item
+        Alignment = taCenter
+        Expanded = False
+        FieldName = 'num_tele'
+        Visible = True
+      end>
+  end
+  object BitBtn1: TBitBtn
+    Left = 312
+    Top = 391
+    Width = 105
+    Height = 37
+    Kind = bkClose
+    NumGlyphs = 2
+    TabOrder = 5
+  end
+  object DataSource1: TDataSource
+    DataSet = DataModule2.fournisseur
+    Left = 504
+    Top = 8
+  end
+end

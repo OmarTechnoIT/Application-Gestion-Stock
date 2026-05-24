@@ -1,0 +1,33 @@
+object Form13: TForm13
+  Left = 0
+  Top = 0
+  Caption = 'Form13'
+  ClientHeight = 313
+  ClientWidth = 712
+  Color = clBtnFace
+  Font.Charset = ANSI_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Times New Roman'
+  Font.Style = [fsBold]
+  OldCreateOrder = False
+  PixelsPerInch = 96
+  TextHeight = 19
+  object BitBtn1: TBitBtn
+    Left = 343
+    Top = 32
+    Width = 162
+    Height = 27
+    Caption = 'BitBtn1'
+    TabOrder = 0
+    OnClick = BitBtn1Click
+  end
+  object Edit1: TEdit
+    Left = 176
+    Top = 32
+    Width = 161
+    Height = 27
+    TabOrder = 1
+    Text = 'Edit1'
+  end
+end
